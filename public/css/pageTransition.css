@@ -1,0 +1,13 @@
+/* Page Transition Styles */
+body {
+    opacity: 0;               /* start hidden */
+    transition: opacity 0.5s ease; /* fade duration */
+}
+
+body.loaded {
+    opacity: 1;               /* fade in on load */
+}
+
+body.fade-out {
+    opacity: 0;               /* fade out before navigation */
+}

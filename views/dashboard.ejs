@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoWaste Manager | Dashboard</title>
+    <link rel="stylesheet" href="/css/style2.css">
+    <link rel="stylesheet" href="/css/pageTransition.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/quickActionBtn.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/button.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   
+  <!-- Navbar -->
+  <%- include("./partials/nav") %>
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <h1>Welcome back, <%= username || 'User' %>!</h1>
+    <p>Here's your environmental impact overview</p>
+    <p class="current-date" id="currentDate"></p>
+</section>
+
+<!-- Metrics Summary -->
+<section class="metrics-container">
+    <div class="metric-card">
+        <div class="metric-icon" style="background-color:#10b981"><i class="fas fa-recycle"></i></div>
+        <div class="metric-value" data-target="2847">0</div>
+        <div class="metric-label">Total Waste Collected</div>
+        <div class="metric-tag" style="color:#10b981;">+12% vs last month</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-icon" style="background-color:#3b82f6"><i class="fas fa-users"></i></div>
+        <div class="metric-value" data-target="1234">0</div>
+        <div class="metric-label">Active Users</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-icon" style="background-color:#f59e0b"><i class="fas fa-percentage"></i></div>
+        <div class="metric-value" data-target="68">0</div>
+        <div class="metric-label">Recycling Rate (%)</div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-icon" style="background-color:#8b5cf6"><i class="fas fa-balance-scale"></i></div>
+        <div class="metric-value" data-target="2.3">0</div>
+        <div class="metric-label">Average Waste per User</div>
+    </div>
+</section>
+<!-- Main Content Grid -->
+<section class="main-content">
+    <div class="charts-row">
+      <div class="chart-card" id="lineChartCard">
+    <h2>Weekly Waste Collection Trends</h2>
+    <canvas id="lineChart"></canvas>
+</div>
+<div class="chart-card" id="donutChartCard">
+    <h2>Global Waste by Category</h2>
+    <div class="chart-container">
+        <canvas id="donutChart"></canvas>
+    </div>
+</div>
+    </div>
+</section>
+
+<!-- Recent Activities -->
+<!-- Recent Activities -->
+<section class="activities-section">
+    <h2 class="recent">Recent Activities</h2>
+    <div class="recentActivities">
+        <div class="cards-container">
+            <% activities.forEach(activity => { %>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="avatar">
+                            <%= activity.name ? activity.name.charAt(0).toUpperCase() : 'U' %>
+                        </div>
+                        <div class="card-main">
+                            <% if (activity.name) { %>
+                                <strong><%= activity.name %></strong>
+                            <% } %>
+                            <% if (activity.category) { %>
+                                <span class="category"><%= activity.category %></span>
+                            <% } %>
+                            <% if (activity.time) { %>
+                                <small><%= new Date(activity.time).toLocaleString() %></small>
+                            <% } %>
+                        </div>
+                    </div>
+                    <div class="card-details hidden">
+                        <% if (activity.weight) { %>
+                            <p><b>Weight:</b> <%= activity.weight %> kg</p>
+                        <% } %>
+                        <% if (activity.address) { %>
+                            <p><b>Address:</b> <%= activity.address %></p>
+                        <% } %>
+                        <% if (activity.pincode) { %>
+                            <p><b>Pincode:</b> <%= activity.pincode %></p>
+                        <% } %>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<!-- Floating Action Buttons -->
+<div class="action-buttons">
+    <button class="action-btn add-btn" id="addBtn">
+    <span class="icon">+</span>
+    <span class="label">Add Waste</span>
+</button>
+
+<button class="action-btn sell-btn" id="sellBtn">
+    <span class="icon"><i class="fas fa-dollar-sign"></i></span>
+    <span class="label">Sell</span>
+</button>
+
+<button class="action-btn ai-btn" id="aiBtn">
+    <span class="icon"><i class="fas fa-robot"></i></span>
+    <span class="label">Ask AI</span>
+</button>
+  
+</div>
+<!-- </footer> -->
+<%- include("partials/footer") %>
+<script>
+   
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('added') === 'true') {
+      alert('Waste added successfully!');
+      // Clean URL so alert doesn't repeat on refresh
+      window.history.replaceState({}, document.title, "/");
+  }
+</script>
+
+<script>
+    const activitiesData = <%- JSON.stringify(activities || []) %>;
+</script>
+<script src="/js/fDashboard.js"></script>
+<script src="/js/graph.js"></script>
+<script src="/js/pageTransition.js"></script>
+
+</body>
+</html>

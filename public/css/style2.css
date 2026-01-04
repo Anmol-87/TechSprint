@@ -1,0 +1,163 @@
+/* ===== GENERAL STYLING ===== */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: 40px 32px;
+    background-color: #f5f7fa;
+    color: #1a1a1a;
+}
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    /* padding: 40px 40px 32px 40px; */
+    padding-top:0px;
+    padding-left: 40px;
+    padding-right: 40px;
+    background-color: #f9fafb;
+    color: #1a1a1a;
+}
+
+h1, h2 {
+    margin: 0 0 16px 0;
+}
+
+/* ===== WELCOME SECTION ===== */
+.welcome-section {
+    background: linear-gradient(90deg, #f0fdf4, #ffffff);
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+}
+
+.welcome-section h1 {
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    font-weight: 400;
+    font-size: 15px;
+    color: #6b7280;
+}
+
+/* ===== CARDS CONTAINER ===== */
+.cards-container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+    min-height: 150px; /* ensures visible container height */
+}
+
+.cards-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.cards-container::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+.cards-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ===== CARD ===== */
+.card {
+    flex: 0 0 300px; /* fixed width to prevent shrinking */
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* ===== CARD HEADER ===== */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #10b981;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ===== CARD MAIN ===== */
+.card-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-main strong {
+        font-weight: 600;
+    margin-top: 15px;
+    font-size: 21px;
+}
+
+.card-main .category {
+    font-size: 13px;
+        font-size: 19px;
+    padding: 10px;
+
+    color: #6b7280;
+}
+
+.card-main small {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* ===== CARD DETAILS ===== */
+.card-details {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    font-size: 13px;
+    color: #4b5563;
+    overflow: hidden;
+}
+
+.card.active .card-details {
+    max-height: 200px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 12px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .cards-container {
+        gap: 16px;
+    }
+
+    .card {
+        flex: 0 0 250px;
+    }
+}
+.recent{
+    margin-top: 15px;
+    margin-bottom: 15px;
+    margin-left: 10px;
+}

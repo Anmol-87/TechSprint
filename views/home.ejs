@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RecycleSmart</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/button.css">
+  <link rel="stylesheet" href="/css/pageTransition.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-layer"></div>
+
+  <!-- Navbar -->
+  <%- include("partials/nav") %>
+
+  <!-- Hero Section -->
+  <section class="home-aurora">
+    <div class="home-container">
+      <div class="home-text">
+        <h1 class="home-header">
+          <span class="black-text">Welcome to </span>
+          <span class="green-text">Recycle</span>
+          <span class="black-text">Smart</span>
+        </h1>
+        <p>
+          Enter your waste details and discover the best ways to recycle or reuse items.
+          Make your daily life eco-friendly and reduce unnecessary waste.
+        </p>
+        <a href="/dashboard" class="get-started-btn">
+          Get Started <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <div class="home-image aurora-frame">
+        <img src="/images/Gemini_Generated_Image_4t9esw4t9esw4t9e.png" alt="Recycle Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Welcome to RecycleSmart!</h2>
+      <p>Here you can enter your waste details and get tips on recycling smartly.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  
+
+  <!-- Scripts -->
+  <script src="/js/popup.js"></script>
+  <script src="/js/pageTransition.js"></script>
+</body>
+</html>

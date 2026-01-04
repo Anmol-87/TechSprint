@@ -1,0 +1,118 @@
+[
+  {
+    "name": "Anmol kumar chauhan",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "Adi",
+    "landmark": "abc",
+    "pincode": "380058",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Metal",
+      "Glass"
+    ],
+    "price": "15",
+    "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
+    "createdAt": 1767428734750
+  },
+  {
+    "name": "Anmol",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "Adi",
+    "landmark": "abc",
+    "pincode": "380058",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Paper",
+      "Metal",
+      "Glass"
+    ],
+    "price": "15",
+    "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
+    "createdAt": 1767433018755
+  },
+  {
+    "name": "John ka Don",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "FurfuriNagar",
+    "landmark": "samosa Dukan",
+    "pincode": "12345",
+    "shopName": "Chor bazar",
+    "wasteTypes": [
+      "Paper"
+    ],
+    "price": "20",
+    "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
+    "createdAt": 1767433196553
+  },
+  {
+    "name": "356",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "Adi",
+    "landmark": "samosa Dukan",
+    "pincode": "8780938399",
+    "shopName": "Chor bazar",
+    "wasteTypes": [
+      "Plastic"
+    ],
+    "price": "213",
+    "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
+    "createdAt": 1767433512988
+  },
+  {
+    "name": "356",
+    "email": "test@mail.com",
+    "phone": "977565978",
+    "address": "Ahmedabad",
+    "landmark": "etgwebw",
+    "pincode": "12345",
+    "shopName": "recycleHub",
+    "wasteTypes": [
+      "Plastic"
+    ],
+    "price": "23",
+    "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
+    "createdAt": 1767433834339
+  },
+  {
+    "name": "Priyanshi",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "Ahmedabad",
+    "landmark": "samosa Dukan",
+    "pincode": "380013",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Paper",
+      "Metal",
+      "Glass"
+    ],
+    "price": "15",
+    "photo": "/uploads/1767438986294-logo_wate.jpeg",
+    "createdAt": 1767438986297
+  },
+  {
+    "name": "shubham",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "wergwrgbw",
+    "landmark": "abc",
+    "pincode": "12345",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Paper",
+      "Metal",
+      "Glass"
+    ],
+    "price": "15",
+    "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
+    "createdAt": 1767442445090
+  }
+]

@@ -1,0 +1,212 @@
+/* =========================
+   Global Styles
+========================= */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    /* padding: 40px 40px 32px 40px; */
+    padding-top:0px;
+    padding-left: 40px;
+    padding-right: 40px;
+    background-color: #f9fafb;
+    color: #1a1a1a;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   Navbar
+========================= */
+
+/* =========================
+   Welcome Section
+========================= */
+.welcome-section {
+    background: linear-gradient(to bottom, #f0fdf4, #ffffff);
+    padding: 32px 24px;
+    border-radius: 16px;
+    margin-top: 24px;
+}
+
+.welcome-section h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #065f46;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.current-date {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* =========================
+   Metrics Cards Container
+========================= */
+.metrics-container {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.metric-card {
+    flex: 1;
+    min-width: 180px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.metric-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.metric-value {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+.metric-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.metric-tag {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* =========================
+   Main Content Grid & Charts
+========================= */
+.main-content {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap; /* allows stacking on small screens */
+    justify-content: center;
+}
+
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.left-column {
+    flex: 0 0 65%;
+}
+
+.right-column {
+    flex: 0 0 35%;
+}
+
+/* Charts row container */
+.charts-row {
+    display: flex;
+    gap: 32px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+/* Chart cards */
+.chart-card {
+    flex: 1;               /* equal width */
+    min-width: 300px;      /* responsive */
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chart titles */
+.chart-card h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+}
+
+/* Placeholder for charts */
+.chart-placeholder {
+    flex: 1;                 /* fills remaining space */
+    background-color: #f3f4f6;
+    border-radius: 12px;
+}
+
+/* =========================
+   Floating Action Buttons
+========================= */
+.action-buttons {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.action-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+}
+
+.add-btn { background-color: #10b981; }
+.ai-btn { background-color: #3b82f6; }
+.sell-btn { background-color: #f59e0b; }
+/* Donut / Pie chart container */
+.chart-container {
+    width: 250px;   /* adjust width */
+    height: 250px;  /* adjust height */
+    margin: 0 auto; /* center inside chart card */
+}
+

@@ -1,0 +1,159 @@
+/* =========================
+   Floating Action Buttons
+========================= */
+.action-buttons {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Common button styles */
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* left-align content */
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0px 4px 16px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+    transition: width 0.35s ease, border-radius 0.35s ease, transform 0.35s ease;
+    padding: 0 16px;
+}
+
+/* Icon inside button */
+.action-btn .icon {
+    display: inline-block;
+    font-size: 24px;
+    transition: transform 0.35s ease;
+    z-index: 2;
+}
+
+/* Label inside button */
+.action-btn .label {
+    opacity: 0;
+    margin-left: 12px;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: 600;
+    transform: translateX(-10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Hover effect for Add button only */
+.add-btn:hover {
+    width: 160px;           /* expand to capsule */
+    border-radius: 28px;
+}
+
+.add-btn:hover .icon {
+    transform: rotate(45deg);  /* + becomes × */
+}
+
+.add-btn:hover .label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Active state (if you toggle via JS) */
+.add-btn.active {
+    width: 160px;
+    border-radius: 28px;
+}
+
+.add-btn.active .icon {
+    transform: rotate(45deg);
+}
+
+.add-btn.active .label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Other buttons */
+.ai-btn { background-color: #3b82f6; }
+.sell-btn { background-color: #f59e0b; }
+.add-btn { background-color: #10b981; }
+
+/* Hover lift effect for all buttons */
+.action-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+}
+/* Sell button active state – same as Add */
+.action-btn.sell-btn.active {
+    width: 160px;
+    border-radius: 28px;
+    padding: 0 16px;
+}
+
+.action-btn.sell-btn.active .icon,
+.action-btn.sell-btn.active i {
+    transform: rotate(0deg);
+}
+
+.sell-btn:hover {
+    width: 160px;           /* expand to capsule */
+    border-radius: 28px;
+}
+
+.sell-btn:hover .icon {
+    transform: rotate(45deg);  /* + becomes × */
+}
+
+.sell-btn:hover .label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Active state (if you toggle via JS) */
+.sell-btn.active {
+    width: 160px;
+    border-radius: 28px;
+}
+
+.sell-btn.active .icon {
+    transform: rotate(45deg);
+}
+
+.sell-btn.active .label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ai-btn:hover {
+    width: 160px;           /* expand to capsule */
+    border-radius: 28px;
+}
+
+.ai-btn:hover .icon {
+    transform: rotate(45deg);  /* + becomes × */
+}
+
+.ai-btn:hover .label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Active state (if you toggle via JS) */
+.ai-btn.active {
+    width: 160px;
+    border-radius: 28px;
+}
+
+.ai-btn.active .icon {
+    transform: rotate(45deg);
+}
+
+.ai-btn.active .label {
+    opacity: 1;
+    transform: translateX(0);
+}

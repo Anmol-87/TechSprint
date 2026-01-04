@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recyclers Near You</title>
+<link rel="stylesheet" href="/css/pageTransition.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/button.css">
+  <link rel="stylesheet" href="/css/recycler.css">
+</head>
+<body>
+
+  <%- include("./partials/nav") %>
+
+  <section class="search-section">
+    <div class="search-card">
+
+      <!-- Header + Search aligned -->
+      <div class="search-header">
+        <h2>♻️ Recyclers Near You</h2>
+
+        <!-- Google style search bar with button inside -->
+        <form method="GET" action="/search" class="google-search">
+          <input 
+            type="text" 
+            name="search" 
+            placeholder="Search recyclers by PIN or area"
+            value="<%= search || '' %>"
+            autocomplete="off"
+          >
+          <button type="submit">
+            🔍
+          </button>
+        </form>
+      </div>
+
+      <!-- Divider -->
+      <hr class="divider">
+
+      <% if (recyclers.length === 0 && search) { %>
+        <p class="no-result">No recyclers found</p>
+      <% } %>
+
+      <!-- Recycler Cards -->
+      <div class="recycler-grid">
+        <% recyclers.forEach(r => { %>
+          <div class="recycler-card">
+
+            <!-- Image -->
+            <img src="<%= r.photo || '/images/default.png' %>" alt="Recycler">
+
+            <!-- Info -->
+            <div class="recycler-info">
+              <h3><%= r.shopName %></h3>
+              <p><strong>Owner:</strong> <%= r.name %></p>
+              <p><strong>Phone:</strong> <%= r.phone %></p>
+              <p class="address">📍 <%= r.address %>, <%= r.landmark %></p>
+              <p><strong>Pincode:</strong> <%= r.pincode %></p>
+              <p class="waste">♻️ <%= r.wasteTypes.join(', ') %></p>
+              <p class="price">₹<%= r.price %> / kg</p>
+            </div>
+
+          </div>
+        <% }) %>
+      </div>
+
+    </div>
+  </section>
+<script src="/js/pageTransition.js"></script>
+</body>
+</html>
