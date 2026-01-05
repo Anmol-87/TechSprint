@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recycler Dashboard</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/sidebar.css">
+  <link rel="stylesheet" href="/css/dashboard2.css">
+  <link rel="stylesheet" href="/css/pageTransition.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Leaf Loader -->
+  <%- include("./partials/leafloader") %>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <%- include("partials/sidebar", { username: username }) %>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Filters Section -->
+      <div class="filters">
+        <select id="filterRecycler">
+          <option value="">All Recyclers</option>
+          <% recyclers.forEach(r => { %>
+            <option value="<%= r.name %>"><%= r.name %></option>
+          <% }) %>
+        </select>
+
+        <select id="filterWaste">
+          <option value="">All Waste Types</option>
+          <% const wasteTypesSet = new Set(); %>
+          <% activities.forEach(a => wasteTypesSet.add(a.category)); %>
+          <% Array.from(wasteTypesSet).forEach(type => { %>
+            <option value="<%= type %>"><%= type %></option>
+          <% }) %>
+        </select>
+
+        <input type="date" id="filterDate" />
+      </div>
+
+      <!-- Overview Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Waste Collected</h3>
+          <p class="stat-number" id="totalWaste" data-suffix=" kg"><%= stats.wasteProcessed %></p>
+          <p class="stat-trend">+12% this month</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Pending Collections</h3>
+          <p class="stat-number" id="pendingCollections" data-suffix=""><%= stats.pendingRequests %></p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Reward Points</h3>
+          <p class="stat-number" id="rewardPoints" data-suffix=" pts">1450</p>
+          <p class="stat-subtext">≈ $145</p>
+        </div>
+
+        <div class="stat-card">
+          <h3>Active Requests</h3>
+          <p class="stat-number" id="activeRequests" data-suffix=""><%= stats.totalCollections %></p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-section">
+        <div class="chart-card">
+          <h3>Weekly Collections</h3>
+          <canvas id="weeklyChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3>Waste Distribution</h3>
+          <canvas id="wastePieChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Activity Table -->
+      <div class="activity-table-card">
+        <div class="table-header">
+          <h3>Recent Collections</h3>
+          <a href="#">View All</a>
+        </div>
+        <table class="activity-table">
+          <thead>
+            <tr>
+              <th>Recycler</th>
+              <th>Waste Type</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% recentActivities.forEach(a => { %>
+              <tr data-weight="<%= a.weight %>" data-category="<%= a.category %>">
+                <td><%= a.name %></td>
+                <td><%= a.category %></td>
+                <td><%= a.weight %> kg</td>
+                <td><%= new Date(a.time).toLocaleDateString() %></td>
+                <td>
+                  <% if(a.status === "Pending"){ %>
+                    <button class="status-tick" data-id="<%= a.id %>">✔ Accept</button>
+                  <% } else { %>
+                    <span class="status completed"><%= a.status %></span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+  // Charts & Table Scripts
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const activitiesData = <%- JSON.stringify(activities) %>;
+    const totalWasteElem = document.getElementById("totalWaste");
+    const pendingElem = document.getElementById("pendingCollections");
+    const activeElem = document.getElementById("activeRequests");
+
+    // --- Weekly Chart ---
+    const weeklyCtx = document.getElementById("weeklyChart").getContext("2d");
+    const weekDays = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+    function getWeeklyCollection(data){
+      let week = [0,0,0,0,0,0,0];
+      data.forEach(a => {
+        if (!a.time) return;
+        const day = new Date(a.time).getDay();
+        week[day] += Number(a.weight) || 0;
+      });
+      return week;
+    }
+
+    new Chart(weeklyCtx,{
+      type:"bar",
+      data:{
+        labels: weekDays,
+        datasets:[{
+          label: "Waste Collected (kg)",
+          data: getWeeklyCollection(activitiesData),
+          backgroundColor: [
+            "#064e3b","#065f46","#047857","#059669","#10b981","#6ee7b7","#ccfbf1"
+          ],
+          borderRadius:6
+        }]
+      },
+      options:{
+        responsive:true,
+        plugins:{ legend:{ display:false } },
+        animation:{ duration:1500, easing:"easeOutBounce" },
+        scales:{ y:{ beginAtZero:true, ticks:{ stepSize:50 } } }
+      }
+    });
+
+    // --- Pie Chart ---
+    const pieCtx = document.getElementById("wastePieChart").getContext("2d");
+
+    function getPieData(data){
+      const map = {};
+      data.forEach(a=>{
+        if(!a.category) return;
+        map[a.category] = (map[a.category] || 0) + Number(a.weight || 0);
+      });
+      return map;
+    }
+
+    const pieData = getPieData(activitiesData);
+
+    new Chart(pieCtx,{
+      type:"pie",
+      data:{
+        labels:Object.keys(pieData),
+        datasets:[{
+          data:Object.values(pieData),
+          backgroundColor:[
+            "#10b981","#3b82f6","#f59e0b","#8b5cf6","#ef4444","#22c55e"
+          ]
+        }]
+      },
+      options:{
+        responsive:true,
+        plugins:{ legend:{ position:"bottom" } },
+        animation:{ animateRotate:true, animateScale:true, duration:1500 }
+      }
+    });
+
+    // --- Activity Table Filter ---
+    const recyclerFilter = document.getElementById("filterRecycler");
+    const wasteFilter = document.getElementById("filterWaste");
+    const dateFilter = document.getElementById("filterDate");
+    const tableBody = document.querySelector(".activity-table tbody");
+    const originalActivities = <%- JSON.stringify(activities) %>;
+
+    function renderTable(filteredActivities){
+      tableBody.innerHTML = "";
+      filteredActivities.forEach(a=>{
+        const tickButton = a.status === "Pending" ? `<button class="status-tick" data-id="${a.id}">✔</button>` : `<span class="status completed">${a.status}</span>`;
+        const row = `
+          <tr data-weight="${a.weight}" data-category="${a.category}">
+            <td>${a.name}</td>
+            <td>${a.category}</td>
+            <td>${a.weight} kg</td>
+            <td>${new Date(a.time).toLocaleDateString()}</td>
+            <td>${tickButton}</td>
+          </tr>
+        `;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    function applyFilters(){
+      const recyclerVal = recyclerFilter.value;
+      const wasteVal = wasteFilter.value;
+      const dateVal = dateFilter.value;
+      const filtered = originalActivities.filter(a=>{
+        const dateStr = new Date(a.time).toISOString().split('T')[0];
+        return (!recyclerVal || a.name === recyclerVal)
+            && (!wasteVal || a.category === wasteVal)
+            && (!dateVal || dateStr === dateVal);
+      });
+      renderTable(filtered);
+    }
+
+    recyclerFilter.addEventListener("change", applyFilters);
+    wasteFilter.addEventListener("change", applyFilters);
+    dateFilter.addEventListener("change", applyFilters);
+    renderTable(originalActivities);
+
+    // --- Tick Button Click ---
+    tableBody.addEventListener("click", e=>{
+      if(e.target.classList.contains("status-tick")){
+        const row = e.target.closest("tr");
+        const weight = parseFloat(row.dataset.weight);
+        const category = row.dataset.category;
+
+        let total = parseFloat(totalWasteElem.textContent) || 0;
+        total += weight;
+        totalWasteElem.textContent = total + " kg";
+
+        let pendingCount = parseInt(pendingElem.textContent);
+        let activeCount = parseInt(activeElem.textContent);
+        if(!isNaN(pendingCount) && pendingCount>0) pendingCount -= 1;
+        if(!isNaN(activeCount) && activeCount>0) activeCount -= 1;
+        pendingElem.textContent = pendingCount;
+        activeElem.textContent = activeCount;
+
+        const newEntry = {category: category, weight: weight, time: new Date().toISOString()};
+        activitiesData.push(newEntry);
+
+        e.target.remove();
+        const statusCell = document.createElement("span");
+        statusCell.className = "status completed";
+        statusCell.textContent = "Accepted";
+        row.children[4].appendChild(statusCell);
+
+        alert("Order Accepted!");
+      }
+    });
+
+  });
+  </script>
+
+  <script>
+    // Animate Counters
+    function animateValue(id, start, end, duration, suffix = "") {
+      let obj = document.getElementById(id);
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const value = Math.floor(progress * (end - start) + start);
+        obj.textContent = value + suffix;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const statElems = document.querySelectorAll(".stat-number");
+      statElems.forEach(el => {
+        const end = parseInt(el.textContent.replace(/[^0-9]/g, "")) || 0;
+        const suffix = el.dataset.suffix || "";
+        animateValue(el.id, 0, end, 3500, suffix);
+      });
+    });
+  </script>
+
+  <script src="/js/pageTransition.js"></script>
+</body>
+</html>

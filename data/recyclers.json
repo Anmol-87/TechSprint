@@ -114,5 +114,88 @@
     "price": "15",
     "photo": "/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png",
     "createdAt": 1767442445090
+  },
+  {
+    "name": "John doe",
+    "email": "test@mail.com",
+    "phone": "1342545",
+    "address": "Ahmedabad",
+    "landmark": "samosa Dukan",
+    "pincode": "380058",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Glass"
+    ],
+    "price": "15",
+    "photo": "/images/default.png",
+    "createdAt": 1767563697991
+  },
+  {
+    "name": "Jethalal",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "GokulDham",
+    "landmark": "SAFV",
+    "pincode": "380058",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Paper",
+      "Metal",
+      "Glass"
+    ],
+    "price": "12",
+    "photo": "/images/default.png",
+    "createdAt": 1767564620693
+  },
+  {
+    "name": "Jethalal",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "GokulDham",
+    "landmark": "SAFV",
+    "pincode": "380058",
+    "shopName": "RecycleHub",
+    "wasteTypes": [
+      "Plastic",
+      "Paper",
+      "Metal",
+      "Glass"
+    ],
+    "price": "12",
+    "photo": "/images/default.png",
+    "createdAt": 1767565899796
+  },
+  {
+    "name": "Popatlal",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "GokulDham",
+    "landmark": "SAFV",
+    "pincode": "12345",
+    "shopName": "Kabadkhana",
+    "wasteTypes": [
+      "Paper"
+    ],
+    "price": "15",
+    "photo": "/images/default.png",
+    "createdAt": 1767566127275
+  },
+  {
+    "name": "Popatlal",
+    "email": "test@mail.com",
+    "phone": "1234567890",
+    "address": "GokulDham",
+    "landmark": "SAFV",
+    "pincode": "12345",
+    "shopName": "Kabadkhana",
+    "wasteTypes": [
+      "Paper"
+    ],
+    "price": "15",
+    "photo": "/images/default.png",
+    "createdAt": 1767566222649
   }
+  
 ]

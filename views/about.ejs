@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="/css/button.css">
 </head>
 <body>
+
+ <%- include("./partials/leafloader") %>
   <!-- Navbar -->
   <%- include("./partials/nav") %>
 
@@ -46,5 +48,17 @@
   <%- include("./partials/footer") %>
 
   <script src="/js/pageTransition.js"></script>
+  <script>
+  const footer = document.querySelector("footer");
+
+  window.addEventListener("scroll", () => {
+    const scrollPos = window.innerHeight + window.scrollY;
+    const pageHeight = document.body.offsetHeight;
+
+    if (scrollPos >= pageHeight - 120) {
+      footer.classList.add("show-footer");
+    }
+  });
+</script>
 </body>
 </html>

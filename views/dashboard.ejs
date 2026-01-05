@@ -16,7 +16,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-   
+   <!-- Leaf Loader -->
+ <%- include("./partials/leafloader") %>
   <!-- Navbar -->
   <%- include("./partials/nav") %>
 <!-- Welcome Section -->
@@ -74,22 +75,30 @@
         <div class="cards-container">
             <% activities.forEach(activity => { %>
                 <div class="card">
-                    <div class="card-header">
-                        <div class="avatar">
-                            <%= activity.name ? activity.name.charAt(0).toUpperCase() : 'U' %>
-                        </div>
-                        <div class="card-main">
-                            <% if (activity.name) { %>
-                                <strong><%= activity.name %></strong>
-                            <% } %>
-                            <% if (activity.category) { %>
-                                <span class="category"><%= activity.category %></span>
-                            <% } %>
-                            <% if (activity.time) { %>
-                                <small><%= new Date(activity.time).toLocaleString() %></small>
-                            <% } %>
-                        </div>
-                    </div>
+                   <div class="card-header">
+    <div class="avatar">
+        <%= activity.name ? activity.name.charAt(0).toUpperCase() : 'U' %>
+    </div>
+
+    <div class="card-main">
+        <% if (activity.name) { %>
+            <strong><%= activity.name %></strong>
+        <% } %>
+
+        <% if (activity.category) { %>
+            <span class="category"><%= activity.category %></span>
+        <% } %>
+
+        <% if (activity.time) { %>
+            <small><%= new Date(activity.time).toLocaleString() %></small>
+        <% } %>
+    </div>
+
+    <!-- ✅ STATUS TAG -->
+    <div class="status-badge <%= activity.status === 'Accepted' ? 'accepted' : 'pending' %>">
+        <%= activity.status || 'Pending' %>
+    </div>
+</div>
                     <div class="card-details hidden">
                         <% if (activity.weight) { %>
                             <p><b>Weight:</b> <%= activity.weight %> kg</p>

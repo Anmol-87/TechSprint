@@ -39,7 +39,7 @@ register.post('/register', upload.single('photo'), (req, res) => {
     shopName,
     wasteTypes: wastes,
     price,
-    photo: req.file ? `/uploads/${req.file.filename}` : '/images/default.png',
+    photo: req.file ? `/uploads/${req.file.filename}` : '/images/Gemini_Generated_Image_p32sgrp32sgrp32s.png',
     createdAt: Date.now()
   };
 
@@ -54,7 +54,7 @@ register.post('/register', upload.single('photo'), (req, res) => {
   res.send(`
     <script>
       alert('Registration Successful!');
-      window.location.href = '/search';
+     window.location.href = '/dashboard2?name=${encodeURIComponent(name)}';
     </script>
   `);
 });

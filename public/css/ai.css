@@ -1,0 +1,68 @@
+body {
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.ai-container {
+  width: 420px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.ai-header {
+  background: #10b981;
+  color: white;
+  padding: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.ai-chat {
+  height: 350px;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.ai-msg {
+  background: #e5f9f0;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.user-msg {
+  background: #eef2ff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.ai-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.ai-input select,
+.ai-input input,
+.ai-input button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.ai-input button {
+  background: #10b981;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ai-input button:hover {
+  background: #059669;
+}

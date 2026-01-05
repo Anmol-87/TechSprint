@@ -1,0 +1,33 @@
+<aside class="sidebar">
+  <!-- Profile Section -->
+  <div class="sidebar-profile">
+    <!-- Generate initials from username dynamically -->
+    <% 
+      const initials = username
+        ? username.split(" ").map(w => w[0]).join("").toUpperCase()
+        : "R"; 
+    %>
+    <div class="profile-avatar"><%= initials %></div>
+
+    <div class="profile-info">
+      <p class="profile-name"><%= username || "Recycler" %></p>
+      <p class="profile-rating">⭐ 4.8</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-menu">
+    <a href="#" class="active">Dashboard</a>
+    <a href="#">Collections</a>
+    <a href="#">Requests</a>
+    <a href="#">Analytics</a>
+    <a href="#">Settings</a>
+    <a href="/">Home</a>
+    <a href="/search">See more Recycler</a>
+  </nav>
+
+  <!-- Sidebar Actions -->
+  <div class="sidebar-actions">
+    <button class="sidebar-add-btn">+ Add Collection</button>
+  </div>
+</aside>

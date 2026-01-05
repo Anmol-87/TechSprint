@@ -30,7 +30,7 @@ a {
 ========================= */
 .welcome-section {
     background: linear-gradient(to bottom, #f0fdf4, #ffffff);
-    padding: 32px 24px;
+    padding: 7px 24px;
     border-radius: 16px;
     margin-top: 24px;
 }
@@ -62,7 +62,7 @@ a {
 .metrics-container {
     display: flex;
     gap: 24px;
-    margin-top: 32px;
+    margin-top: -15px;
     flex-wrap: wrap;
 }
 
@@ -209,4 +209,31 @@ a {
     height: 250px;  /* adjust height */
     margin: 0 auto; /* center inside chart card */
 }
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  align-self: flex-start;
+}
 
+.status-badge.pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #b45309;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.status-badge.accepted {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+/* Make header align nicely */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

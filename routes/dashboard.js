@@ -73,8 +73,8 @@ app.post('/add', (req, res) => {
     res.redirect('/?added=true');
 });
 // ===== Sell Page =====
-app.get('/sell', (req, res) => {
-    res.render('sell'); // if you have a sell.ejs
+app.get('/ai-demo', (req, res) => {
+    res.render('aiDemo'); // if you have a sell.ejs
 });
 
 

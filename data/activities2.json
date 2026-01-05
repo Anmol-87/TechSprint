@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "name": "Anmol Chauhan",
+    "category": "Plastic",
+    "weight": 12,
+    "address": "Furfuri Nagar",
+    "pincode": "380058",
+    "status": "Pending",
+    "time": "2026-01-01T10:12:15.321Z"
+  },
+  {
+    "id": 2,
+    "name": "Priyanshi Gupta",
+    "category": "Metal",
+    "weight": 5,
+    "address": "Adi Colony",
+    "pincode": "380013",
+    "status": "Accepted",
+    "time": "2026-01-02T12:45:22.876Z"
+  },
+  {
+    "id": 3,
+    "name": "Shubham Sharma",
+    "category": "Organic",
+    "weight": 8,
+    "address": "Ahmedabad",
+    "pincode": "380015",
+    "status": "Pending",
+    "time": "2026-01-03T09:30:55.432Z"
+  },
+  {
+    "id": 4,
+    "name": "Nobita N",
+    "category": "Glass",
+    "weight": 10,
+    "address": "Tokyo",
+    "pincode": "123456",
+    "status": "Accepted",
+    "time": "2026-01-04T11:15:12.789Z"
+  },
+  {
+    "id": 5,
+    "name": "Doremon",
+    "category": "Paper",
+    "weight": 15,
+    "address": "Japan Street",
+    "pincode": "123457",
+    "status": "Accepted",
+    "time": "2026-01-05T14:20:33.654Z"
+  },
+  {
+    "id": 6,
+    "name": "Ghasitaram",
+    "category": "E-waste",
+    "weight": 18,
+    "address": "Furfuri Nagar",
+    "pincode": "380058",
+    "status": "Accepted",
+    "time": "2026-01-02T16:55:44.210Z"
+  },
+  {
+    "id": 7,
+    "name": "Jhatka Singh",
+    "category": "Metal",
+    "weight": 25,
+    "address": "Gokul Dham",
+    "pincode": "123458",
+    "status": "Pending",
+    "time": "2026-01-03T13:20:11.987Z"
+  },
+  {
+    "id": 8,
+    "name": "Patlu",
+    "category": "Paper",
+    "weight": 15,
+    "address": "Furfuri Nagar",
+    "pincode": "098765",
+    "status": "Accepted",
+    "time": "2026-01-04T08:15:55.654Z"
+  },
+  {
+    "id": 9,
+    "name": "Motu",
+    "category": "Metal",
+    "weight": 12,
+    "address": "Furfuri Nagar",
+    "pincode": "123459",
+    "status": "Pending",
+    "time": "2026-01-01T15:42:05.432Z"
+  },
+  {
+    "id": 10,
+    "name": "Raju",
+    "category": "Glass",
+    "weight": 8,
+    "address": "Mumbai",
+    "pincode": "400001",
+    "status": "Accepted",
+    "time": "2026-01-02T11:12:45.210Z"
+  },
+  {
+    "id": 11,
+    "name": "Ziyan Ali",
+    "category": "Plastic",
+    "weight": 10,
+    "address": "IDK Street",
+    "pincode": "123456",
+    "status": "Accepted",
+    "time": "2026-01-05T17:05:22.109Z"
+  },
+  {
+    "id": 12,
+    "name": "Shreya",
+    "category": "Organic",
+    "weight": 9,
+    "address": "Sector 21",
+    "pincode": "380059",
+    "status": "Accepted",
+    "time": "2026-01-03T10:22:33.654Z"
+  },
+  {
+    "id": 13,
+    "name": "Amit Kumar",
+    "category": "Glass",
+    "weight": 11,
+    "address": "Navrangpura",
+    "pincode": "380009",
+    "status": "Pending",
+    "time": "2026-01-04T18:40:55.987Z"
+  },
+  {
+    "id": 14,
+    "name": "Simran",
+    "category": "Paper",
+    "weight": 6,
+    "address": "Vastrapur",
+    "pincode": "380015",
+    "status": "Accepted",
+    "time": "2026-01-02T09:55:12.321Z"
+  },
+  {
+    "id": 15,
+    "name": "Rohan",
+    "category": "Metal",
+    "weight": 14,
+    "address": "Bodakdev",
+    "pincode": "380054",
+    "status": "Pending",
+    "time": "2026-01-05T12:33:44.210Z"
+  }
+]

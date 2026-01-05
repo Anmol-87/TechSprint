@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     aiBtn.addEventListener('click', () => {
         aiBtn.classList.toggle('active');
         // optional later:
-        window.location.href = '/ai';
+        window.location.href = '/ai-demo';
     });
 });
 

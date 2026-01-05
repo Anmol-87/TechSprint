@@ -1,13 +1,65 @@
-/* Page Transition Styles */
+/* ===============================
+   PAGE TRANSITION
+================================ */
 body {
-    opacity: 0;               /* start hidden */
-    transition: opacity 0.5s ease; /* fade duration */
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
 body.loaded {
-    opacity: 1;               /* fade in on load */
+  opacity: 1;
 }
 
 body.fade-out {
-    opacity: 0;               /* fade out before navigation */
+  opacity: 0;
+}
+
+/* ===============================
+   LEAF LOADER OVERLAY
+================================ */
+#leaf-loader {
+  position: fixed;
+  inset: 0;
+  /* background: linear-gradient(135deg, #064e3b, #10b981); */
+   background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 1;
+  pointer-events: all;
+  transition: opacity 0.4s ease;
+}
+
+#leaf-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===============================
+   LEAF ANIMATION
+================================ */
+.leaf {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #34d399, #047857);
+  border-radius: 0 100% 0 100%;
+  transform: rotate(45deg);
+  animation: leafSpin 1.2s ease-in-out infinite;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+}
+
+@keyframes leafSpin {
+  0% {
+    transform: rotate(45deg) scale(1);
+  }
+  50% {
+    transform: rotate(225deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(405deg) scale(1);
+  }
 }
